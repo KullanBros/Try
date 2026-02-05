@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damu | Cyber Security Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap');
+
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Space Mono', monospace; }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124, 58, 237, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .purple-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vulnerability-hint {
+            cursor: help;
+            border-bottom: 1px dashed #7c3aed;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch:hover {
+            animation: glitch 0.3s infinite;
+        }
+        
+        .terminal-text {
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--primary); } }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-white/70 backdrop-blur-md border-b border-purple-100">
+        <div class="text-2xl font-bold purple-gradient mono">DAMU.EXE</div>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#hero" class="hover:text-purple-600 transition-colors">Home</a>
+            <a href="#projects" class="hover:text-purple-600 transition-colors">Projects</a>
+            <a href="#certs" class="hover:text-purple-600 transition-colors">Certifications</a>
+            <a href="#blog" class="hover:text-purple-600 transition-colors">Blog</a>
+            <a href="#contact" class="hover:text-purple-600 transition-colors">Contact</a>
+        </div>
+        <button onclick="toggleTerminal()" class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-purple-700 transition-all shadow-lg shadow-purple-200">
+            CONNECT
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center pt-20 px-6 text-center">
+        <div class="section-reveal active">
+            <span class="mono text-purple-600 font-bold mb-4 block">LEVEL: SENIOR ENGINEER</span>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
+                Securing the <span class="purple-gradient">Digital</span><br/>Frontier.
+            </h1>
+            <p class="max-w-2xl text-lg text-slate-600 mb-10">
+                Hi, I'm <span class="font-bold">Damu</span>. I specialize in offensive security, infrastructure hardening, and architectural risk assessment. 
+                <span class="italic block mt-2 opacity-50 text-sm">P.S. This site might have a few "security flaws" for you to find...</span>
+            </p>
+            <div class="flex space-x-4 justify-center">
+                <a href="#projects" class="bg-purple-600 text-white px-8 py-3 rounded-xl font-bold hover:scale-105 transition-transform">View Arsenal</a>
+                <a href="#blog" class="border-2 border-purple-600 text-purple-600 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition-all">Read Logs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="section-reveal">
+            <div class="flex items-center mb-12">
+                <h2 class="text-4xl font-bold mr-4">Projects</h2>
+                <div class="h-px flex-1 bg-purple-200"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card p-6 rounded-3xl">
+                    <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-alert" class="text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Automated Vuln-Scanner</h3>
+                    <p class="text-slate-600 mb-4">A Python-based framework that integrates Nmap, Nikto, and custom payloads to automate initial reconnaissance.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">Python</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">Docker</span>
+                    </div>
+                    <a href="#" class="text-purple-600 font-bold flex items-center text-sm group">
+                        VIEW REPO <i data-lucide="external-link" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card p-6 rounded-3xl">
+                    <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="lock" class="text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Zero-Trust Auth Layer</h3>
+                    <p class="text-slate-600 mb-4">Implementation of a micro-segmentation auth service designed for high-traffic financial APIs.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">Go</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">OAuth2</span>
+                    </div>
+                    <a href="#" class="text-purple-600 font-bold flex items-center text-sm group">
+                        CASE STUDY <i data-lucide="external-link" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card p-6 rounded-3xl">
+                    <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="network" class="text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Honeypot Network</h3>
+                    <p class="text-slate-600 mb-4">A distributed network of low-interaction honeypots to monitor real-time SSH brute force patterns.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">ELK Stack</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-purple-100 text-xs font-bold text-purple-600">Terraform</span>
+                    </div>
+                    <a href="#" class="text-purple-600 font-bold flex items-center text-sm group">
+                        LIVE DASHBOARD <i data-lucide="external-link" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certs" class="py-24 bg-purple-50/50">
+        <div class="max-w-7xl mx-auto px-6 section-reveal">
+            <h2 class="text-4xl font-bold mb-12 text-center">Validations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-3xl flex flex-col items-center text-center border border-purple-100 shadow-sm transition-all hover:shadow-xl">
+                    <div class="w-20 h-20 bg-purple-600 rounded-full mb-4 flex items-center justify-center text-white font-bold text-xl">OSCP</div>
+                    <p class="font-bold">Offensive Security Certified Professional</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl flex flex-col items-center text-center border border-purple-100 shadow-sm transition-all hover:shadow-xl">
+                    <div class="w-20 h-20 bg-purple-400 rounded-full mb-4 flex items-center justify-center text-white font-bold text-xl">CISSP</div>
+                    <p class="font-bold">Information Systems Security Professional</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl flex flex-col items-center text-center border border-purple-100 shadow-sm transition-all hover:shadow-xl">
+                    <div class="w-20 h-20 bg-purple-500 rounded-full mb-4 flex items-center justify-center text-white font-bold text-xl">CEH</div>
+                    <p class="font-bold">Certified Ethical Hacker</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl flex flex-col items-center text-center border border-purple-100 shadow-sm transition-all hover:shadow-xl">
+                    <div class="w-20 h-20 bg-purple-300 rounded-full mb-4 flex items-center justify-center text-white font-bold text-xl">CRTO</div>
+                    <p class="font-bold">Red Team Operator</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section (Vulnerable!) -->
+    <section id="blog" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="section-reveal">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold mb-2">Research Logs</h2>
+                    <p class="text-slate-500">Documenting the findings from the lab.</p>
+                </div>
+                <!-- VULNERABILITY #1: Simulated XSS in Search Bar -->
+                <div class="w-full md:w-96">
+                    <label class="block text-xs font-bold text-purple-600 mb-2 mono">SEARCH_DB_V1.0</label>
+                    <div class="relative">
+                        <input type="text" id="blog-search" placeholder="Query research logs..." class="w-full bg-purple-50 border border-purple-100 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 transition-all">
+                        <button onclick="handleBlogSearch()" class="absolute right-3 top-3 text-purple-600"><i data-lucide="search"></i></button>
+                    </div>
+                    <p id="search-feedback" class="text-xs mt-2 text-slate-400 mono italic"></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <article class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-3xl mb-4 bg-slate-200 aspect-video relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <span class="text-xs font-bold mono bg-purple-600 px-2 py-1 rounded">INFRASTRUCTURE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold group-hover:text-purple-600 transition-colors">The hidden dangers of unpatched Jenkins instances</h3>
+                    <p class="text-slate-600 mt-2">A deep dive into common misconfigurations that lead to full RCE in CI/CD pipelines...</p>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-3xl mb-4 bg-slate-200 aspect-video relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <span class="text-xs font-bold mono bg-purple-600 px-2 py-1 rounded">MALWARE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold group-hover:text-purple-600 transition-colors">Analyzing polymorphic payloads in 2024</h3>
+                    <p class="text-slate-600 mt-2">How threat actors are using AI to regenerate payload signatures every 15 minutes...</p>
+                </article>
+            </div>
+            
+            <!-- VULNERABILITY #2: IDOR / Broken Access Control -->
+            <div class="mt-12 p-6 rounded-3xl border border-dashed border-purple-200 text-center">
+                <p class="text-sm text-slate-400 italic">
+                    Access to "Admin Archive" restricted. Current User: <span class="vulnerability-hint font-bold text-purple-600" title="Hint: Check the URL hash or LocalStorage">guest_user_821</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-slate-900 text-white overflow-hidden relative">
+        <div class="max-w-4xl mx-auto relative z-10 section-reveal">
+            <h2 class="text-5xl font-bold mb-8 text-center">Initialize Connection</h2>
+            <div class="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10">
+                <form onsubmit="return handleContact(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2 mono opacity-60">IDENTIFIER</label>
+                            <input type="text" required class="w-full bg-white/5 border border-white/10 px-4 py-3 rounded-xl focus:outline-none focus:border-purple-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 mono opacity-60">COMM_CHANNEL</label>
+                            <input type="email" required class="w-full bg-white/5 border border-white/10 px-4 py-3 rounded-xl focus:outline-none focus:border-purple-500 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 mono opacity-60">ENCRYPTED_MESSAGE</label>
+                        <textarea rows="4" required class="w-full bg-white/5 border border-white/10 px-4 py-3 rounded-xl focus:outline-none focus:border-purple-500 transition-all"></textarea>
+                    </div>
+                    <button class="w-full bg-purple-600 py-4 rounded-xl font-bold hover:bg-purple-700 transition-all shadow-xl shadow-purple-900/20 flex items-center justify-center">
+                        SEND PACKET <i data-lucide="send" class="ml-2 w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- VULNERABILITY #3: Information Disclosure -->
+            <div class="mt-12 text-center opacity-10 hover:opacity-100 transition-opacity">
+                <!-- If you inspect source, you see this. This is the "Info Disclosure" demo -->
+                <p class="text-[10px] mono">DEBUG_MODE_STATUS: ENABLED | ENV_FILE_PATH: /artifacts/damu-portfolio/public/data/secrets/.env.bak</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-purple-50 flex flex-col items-center">
+        <div class="flex space-x-6 mb-6">
+            <a href="#" class="text-slate-400 hover:text-purple-600 transition-colors"><i data-lucide="github"></i></a>
+            <a href="#" class="text-slate-400 hover:text-purple-600 transition-colors"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="text-slate-400 hover:text-purple-600 transition-colors"><i data-lucide="twitter"></i></a>
+        </div>
+        <p class="text-slate-400 text-sm mono">© 2024 DAMU | BUILT WITH <span class="text-purple-600">INTENTIONAL FLAWS</span> FOR DEMO PURPOSES.</p>
+    </footer>
+
+    <!-- Terminal Overlay (Easter Egg / Console) -->
+    <div id="terminal-overlay" class="fixed inset-0 bg-slate-950/95 z-[100] hidden p-6 font-mono text-purple-400 flex flex-col">
+        <div class="flex justify-between items-center mb-4 border-b border-purple-900/50 pb-2">
+            <span>DAMU_SECURE_SHELL v1.0.4</span>
+            <button onclick="toggleTerminal()" class="text-red-500 hover:text-red-400">EXIT</button>
+        </div>
+        <div id="terminal-content" class="flex-1 overflow-y-auto mb-4 space-y-2">
+            <div>[+] Connection established.</div>
+            <div>[+] User: Guest.</div>
+            <div>[!] Warning: Restricted access environment.</div>
+            <div class="text-white mt-4 italic">Type 'help' for available commands.</div>
+        </div>
+        <div class="flex items-center">
+            <span class="mr-2 text-green-500">guest@damu_portfolio:~$</span>
+            <input type="text" id="terminal-input" class="bg-transparent border-none outline-none flex-1 text-white" autofocus>
+        </div>
+    </div>
+
+    <!-- Success Modals -->
+    <div id="flag-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-8 rounded-3xl border-4 border-purple-600 shadow-2xl z-[200] hidden text-center scale-0 transition-transform duration-500">
+        <h3 class="text-3xl font-bold mb-4 purple-gradient">FLAG CAPTURED!</h3>
+        <p class="text-lg mono mb-6" id="flag-value">FLAG{SAMPLE_FLAG}</p>
+        <button onclick="closeModal()" class="bg-purple-600 text-white px-6 py-2 rounded-xl">RESUME MISSION</button>
+    </div>
+
+    <script>
+        // 1. THREE.JS Background Visualization
+        let scene, camera, renderer, particles;
+        const canvasContainer = document.getElementById('canvas-container');
+
+        function initThree() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            canvasContainer.appendChild(renderer.domElement);
+
+            const geometry = new THREE.BufferGeometry();
+            const vertices = [];
+            for (let i = 0; i < 5000; i++) {
+                vertices.push(
+                    Math.random() * 2000 - 1000,
+                    Math.random() * 2000 - 1000,
+                    Math.random() * 2000 - 1000
+                );
+            }
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            
+            const material = new THREE.PointsMaterial({
+                size: 2,
+                color: 0x7c3aed,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+            camera.position.z = 500;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (particles) {
+                particles.rotation.y += 0.0005;
+                particles.rotation.x += 0.0002;
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+
+        // 2. Section Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // 3. Vulnerability Demos Logic
+        
+        // VULN 1: Reflected XSS
+        function handleBlogSearch() {
+            const query = document.getElementById('blog-search').value;
+            const feedback = document.getElementById('search-feedback');
+            
+            // Reflected search logic (Vulnerable!)
+            feedback.innerHTML = `Showing results for: ${query}`;
+            
+            // Check for specific exploit strings
+            if (query.toLowerCase().includes('<script>') || query.toLowerCase().includes('alert')) {
+                showFlag('FLAG{XSS_MASTER_DAMU_99}');
+            }
+        }
+
+        // VULN 2: IDOR / Broken Access Control
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#/admin') {
+                showFlag('FLAG{PRIV_ESC_SUCCESS_82}');
+            }
+        });
+
+        // 4. Terminal Logic
+        const terminalOverlay = document.getElementById('terminal-overlay');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalContent = document.getElementById('terminal-content');
+
+        function toggleTerminal() {
+            terminalOverlay.classList.toggle('hidden');
+            if (!terminalOverlay.classList.contains('hidden')) {
+                terminalInput.focus();
+            }
+        }
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.trim().toLowerCase();
+                processCommand(cmd);
+                terminalInput.value = '';
+            }
+        });
+
+        function processCommand(cmd) {
+            const output = document.createElement('div');
+            output.innerHTML = `<span class="text-green-500">guest@damu_portfolio:~$</span> ${cmd}`;
+            terminalContent.appendChild(output);
+
+            const response = document.createElement('div');
+            response.className = 'ml-4 opacity-80';
+
+            switch(cmd) {
+                case 'help':
+                    response.innerHTML = 'Available commands: about, skills, nmap, clear, exploit --target=site';
+                    break;
+                case 'about':
+                    response.innerHTML = 'Damu is a security researcher specializing in purple teaming and infrastructure defense.';
+                    break;
+                case 'nmap':
+                    response.innerHTML = 'Scanning local environment... <br>Port 80 (HTTP) - OPEN <br>Port 443 (HTTPS) - OPEN <br>Port 3000 (DEV) - FILTERED';
+                    break;
+                case 'exploit --target=site':
+                    response.innerHTML = '<span class="text-red-500">Executing payload... Access Granted.</span>';
+                    showFlag('FLAG{ROOT_SHELL_2024}');
+                    break;
+                case 'clear':
+                    terminalContent.innerHTML = '';
+                    return;
+                default:
+                    response.innerHTML = `Command not found: ${cmd}. Type 'help' for options.`;
+            }
+            terminalContent.appendChild(response);
+            terminalContent.scrollTop = terminalContent.scrollHeight;
+        }
+
+        // 5. Global Flag Management
+        function showFlag(val) {
+            const modal = document.getElementById('flag-modal');
+            const flagVal = document.getElementById('flag-value');
+            flagVal.innerText = val;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('scale-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('flag-modal');
+            modal.classList.add('scale-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'ENCRYPTING...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'MESSAGE DISPATCHED';
+                btn.classList.replace('bg-purple-600', 'bg-green-600');
+            }, 1500);
+            return false;
+        }
+
+        // Initialize script
+        window.onload = () => {
+            // Fix: Initialize Lucide after window load to ensure script is ready
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Observe elements
+            document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+            // Start Three.js
+            initThree();
+            animate();
+
+            console.log("%c SECURITY ALERT: Debug mode enabled. ", "background: red; color: white; font-size: 20px; font-weight: bold;");
+            console.log("Developer Note: Don't forget to delete the backup file in /public/data/secrets/ before production.");
+        };
+    </script>
+</body>
+</html>
